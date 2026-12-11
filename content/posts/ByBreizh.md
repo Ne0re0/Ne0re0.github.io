@@ -1,8 +1,8 @@
 +++
 date = '2025-03-17T15:01:20+01:00'
 draft = false
-description = "Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability."
-title = '[BreizhCTF 2025] ByBreizh – Blockchain Write-up'
+description = "Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability."
+title = '[BreizhCTF 2025] ByBreizh'
 tags = ["Blockchain", "BreizhCTF", "WriteUp"]
 aliases = ["/posts/writeups/writeup-bzhctf2025-blockchain-bybreizh/"]
 image = "/images/bzhctf2025.jpeg"

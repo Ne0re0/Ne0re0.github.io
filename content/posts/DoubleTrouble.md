@@ -4,8 +4,8 @@
 +++
 date = '2025-04-13T00:00:00+01:00'
 draft = false
-description = "Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT."
-title = '[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up'
+description = "Official blockchain CTF write-up of DoubleTrouble (hard, Midnight Flag 2025 Quals): Solidity/EVM metamorphic contract with CREATE2, SELFDESTRUCT and opcodes."
+title = '[Midnight Flag 2025 Quals] DoubleTrouble'
 tags = ["Blockchain", "MidnightFlagCTF", "WriteUp"]
 +++
 

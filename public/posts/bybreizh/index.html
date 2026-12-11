@@ -3,29 +3,29 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark light">
-<title>[BreizhCTF 2025] ByBreizh – Blockchain Write-up | Neoreo</title>
-<meta name="description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
+<title>[BreizhCTF 2025] ByBreizh | Neoreo</title>
+<meta name="description" content="Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability." />
 <meta name="author" content="Neoreo">
 <meta name="keywords" content="Blockchain, BreizhCTF, WriteUp">
 
 <link rel="canonical" href="https://blog.neoreo.fr/posts/bybreizh/" /><!-- open graph -->
 <meta property="og:type" content="article" />
-<meta property="og:title" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up" />
-<meta property="og:description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
+<meta property="og:title" content="[BreizhCTF 2025] ByBreizh" />
+<meta property="og:description" content="Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability." />
 <meta property="og:url" content="https://blog.neoreo.fr/posts/bybreizh/" />
 <meta property="og:site_name" content="Neoreo" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://blog.neoreo.fr/images/bzhctf2025.jpeg" />
-<meta property="og:image:alt" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up" /><meta property="article:published_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:modified_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="BreizhCTF" /><meta property="article:tag" content="WriteUp" />
+<meta property="og:image:alt" content="[BreizhCTF 2025] ByBreizh" /><meta property="article:published_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:modified_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="BreizhCTF" /><meta property="article:tag" content="WriteUp" />
 
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up | Neoreo" />
-<meta name="twitter:description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
+<meta name="twitter:title" content="[BreizhCTF 2025] ByBreizh | Neoreo" />
+<meta name="twitter:description" content="Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability." />
 <meta name="twitter:image" content="https://blog.neoreo.fr/images/bzhctf2025.jpeg" />
 <meta name="twitter:site" content="@Ne0re0" />
 <meta name="twitter:creator" content="@Ne0re0" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"dateModified":"2025-03-17T15:01:20+01:00","datePublished":"2025-03-17T15:01:20+01:00","description":"Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability.","headline":"[BreizhCTF 2025] ByBreizh – Blockchain Write-up","image":"https://blog.neoreo.fr/images/bzhctf2025.jpeg","inLanguage":"en","keywords":"Blockchain, BreizhCTF, WriteUp","mainEntityOfPage":"https://blog.neoreo.fr/posts/bybreizh/","publisher":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"url":"https://blog.neoreo.fr/posts/bybreizh/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"dateModified":"2025-03-17T15:01:20+01:00","datePublished":"2025-03-17T15:01:20+01:00","description":"Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability.","headline":"[BreizhCTF 2025] ByBreizh","image":"https://blog.neoreo.fr/images/bzhctf2025.jpeg","inLanguage":"en","keywords":"Blockchain, BreizhCTF, WriteUp","mainEntityOfPage":"https://blog.neoreo.fr/posts/bybreizh/","publisher":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"url":"https://blog.neoreo.fr/posts/bybreizh/"}</script>
 
 
 <link rel="icon" href="https://blog.neoreo.fr/favicon.ico" sizes="48x48">
@@ -130,7 +130,7 @@
     <header class="md:mb-4 lg:mb-8">
       <h1 class="fluidity-page-title text-4xl group mb-2 md:mb-4 lg:mb-8">
         <span class="relative inline-block">
-          [BreizhCTF 2025] ByBreizh – Blockchain Write-up
+          [BreizhCTF 2025] ByBreizh
           <span class="fluidity-page-title-line"></span>
         </span>
       </h1><div
@@ -779,7 +779,7 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [Midnight Flag 2025 Quals] Alderaan – Blockchain Write-up
+              [Midnight Flag 2025 Quals] Alderaan
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>
@@ -840,7 +840,7 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up
+              [Midnight Flag 2025 Quals] DoubleTrouble
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>
@@ -901,7 +901,7 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up
+              [Midnight Flag 2025 Quals] Sublocku
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>

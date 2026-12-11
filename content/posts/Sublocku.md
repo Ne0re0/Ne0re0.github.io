@@ -3,8 +3,8 @@
 +++
 date = '2025-04-13T00:00:00+01:00'
 draft = false
-description = "Solution of Sublocku, the medium Web3 challenge I authored for Midnight Flag CTF 2025 Quals: read a sudoku grid from private contract storage and solve it."
-title = '[Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up'
+description = "Official blockchain CTF write-up of Sublocku (medium, Midnight Flag 2025 Quals): read a sudoku from private Solidity smart contract storage and solve it."
+title = '[Midnight Flag 2025 Quals] Sublocku'
 tags = ["Blockchain", "MidnightFlagCTF", "WriteUp"]
 +++
 

@@ -9,24 +9,24 @@
     <generator>Hugo</generator>
     <language>en</language>
     <lastBuildDate>Sat, 21 Jun 2025 00:00:00 +0100</lastBuildDate><atom:link href="https://blog.neoreo.fr/posts/index.xml" rel="self" type="application/rss+xml" /><item>
-      <title>[Midnight Flag 2025 Final] ShadowBazar – Web Write-up</title>
+      <title>[Midnight Flag 2025 Final] ShadowBazar</title>
       <link>https://blog.neoreo.fr/posts/shadowbazar/</link>
       <pubDate>Sat, 21 Jun 2025 00:00:00 +0100</pubDate><guid>https://blog.neoreo.fr/posts/shadowbazar/</guid>
-      <description>Solution of ShadowBazar, the easy web challenge I authored for Midnight Flag CTF 2025 Finals: PHP insecure deserialization, forcing __destruct() to get RCE.</description></item><item>
-      <title>[Midnight Flag 2025 Quals] Alderaan – Blockchain Write-up</title>
+      <description>Official web CTF write-up of ShadowBazar (easy, Midnight Flag 2025 Finals): PHP insecure deserialization, unserialize() and __destruct() gadget to RCE.</description></item><item>
+      <title>[Midnight Flag 2025 Quals] Alderaan</title>
       <link>https://blog.neoreo.fr/posts/alderaan/</link>
       <pubDate>Sun, 13 Apr 2025 00:00:00 +0100</pubDate><guid>https://blog.neoreo.fr/posts/alderaan/</guid>
-      <description>Solution of Alderaan, the easy Web3 challenge I authored for Midnight Flag CTF 2025 Quals: read the Solidity source and call the contract with Foundry&#39;s cast.</description></item><item>
-      <title>[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up</title>
+      <description>Official blockchain CTF write-up of Alderaan (easy, Midnight Flag 2025 Quals): Web3 challenge, Solidity smart contract read and exploited with Foundry cast.</description></item><item>
+      <title>[Midnight Flag 2025 Quals] DoubleTrouble</title>
       <link>https://blog.neoreo.fr/posts/doubletrouble/</link>
       <pubDate>Sun, 13 Apr 2025 00:00:00 +0100</pubDate><guid>https://blog.neoreo.fr/posts/doubletrouble/</guid>
-      <description>Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT.</description></item><item>
-      <title>[Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up</title>
+      <description>Official blockchain CTF write-up of DoubleTrouble (hard, Midnight Flag 2025 Quals): Solidity/EVM metamorphic contract with CREATE2, SELFDESTRUCT and opcodes.</description></item><item>
+      <title>[Midnight Flag 2025 Quals] Sublocku</title>
       <link>https://blog.neoreo.fr/posts/sublocku/</link>
       <pubDate>Sun, 13 Apr 2025 00:00:00 +0100</pubDate><guid>https://blog.neoreo.fr/posts/sublocku/</guid>
-      <description>Solution of Sublocku, the medium Web3 challenge I authored for Midnight Flag CTF 2025 Quals: read a sudoku grid from private contract storage and solve it.</description></item><item>
-      <title>[BreizhCTF 2025] ByBreizh – Blockchain Write-up</title>
+      <description>Official blockchain CTF write-up of Sublocku (medium, Midnight Flag 2025 Quals): read a sudoku from private Solidity smart contract storage and solve it.</description></item><item>
+      <title>[BreizhCTF 2025] ByBreizh</title>
       <link>https://blog.neoreo.fr/posts/bybreizh/</link>
       <pubDate>Mon, 17 Mar 2025 15:01:20 +0100</pubDate><guid>https://blog.neoreo.fr/posts/bybreizh/</guid>
-      <description>Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability.</description></item></channel>
+      <description>Blockchain CTF write-up of ByBreizh (hard, BreizhCTF 2025, solved by 1/120 teams): Solidity smart contracts, CREATE2 factory, ECDSA signature malleability.</description></item></channel>
 </rss>
