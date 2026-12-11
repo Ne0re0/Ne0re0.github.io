@@ -3,28 +3,37 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Not an Apt participated in the BreizhCTF 2025. This write-up covers the solution of the hard blockchain challenge we encountered." />
-<meta name="author" content="">
+<title>[BreizhCTF 2025] ByBreizh – Blockchain Write-up | Neoreo</title>
+<meta name="description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
+<meta name="author" content="Neoreo">
 <meta name="keywords" content="Blockchain, BreizhCTF, WriteUp">
 
-<link rel="canonical" href="https://blog.neoreo.fr/posts/bybreizh/" /><!-- open graph --><meta property="og:type" content="article" />
-<meta property="og:description" content="Not an Apt participated in the BreizhCTF 2025. This write-up covers the solution of the hard blockchain challenge we encountered." />
-<meta property="og:title" content="[BreizhCTF 2025] - ByBreizh" />
-<meta property="og:site_name" content="Neoreo" />
-<meta property="og:image:type" content="image/jpeg" />
+<link rel="canonical" href="https://blog.neoreo.fr/posts/bybreizh/" /><!-- open graph -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up" />
+<meta property="og:description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
 <meta property="og:url" content="https://blog.neoreo.fr/posts/bybreizh/" />
-<meta property="og:locale" content="en" /><meta property="article:published_time" content="2025-03-17" /><meta property="article:modified_time" content="2025-03-17" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="BreizhCTF" /><meta property="article:tag" content="WriteUp" />
+<meta property="og:site_name" content="Neoreo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://blog.neoreo.fr/images/bzhctf2025.jpeg" />
+<meta property="og:image:alt" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up" /><meta property="article:published_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:modified_time" content="2025-03-17T15:01:20&#43;01:00" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="BreizhCTF" /><meta property="article:tag" content="WriteUp" />
+
+
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="[BreizhCTF 2025] - ByBreizh | Neoreo" />
-<meta name="twitter:description" content="Not an Apt participated in the BreizhCTF 2025. This write-up covers the solution of the hard blockchain challenge we encountered." />
-<meta name="twitter:domain" content="https://blog.neoreo.fr/posts/bybreizh/" />
+<meta name="twitter:title" content="[BreizhCTF 2025] ByBreizh – Blockchain Write-up | Neoreo" />
+<meta name="twitter:description" content="Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability." />
+<meta name="twitter:image" content="https://blog.neoreo.fr/images/bzhctf2025.jpeg" />
+<meta name="twitter:site" content="@Ne0re0" />
+<meta name="twitter:creator" content="@Ne0re0" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"dateModified":"2025-03-17T15:01:20+01:00","datePublished":"2025-03-17T15:01:20+01:00","description":"Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability.","headline":"[BreizhCTF 2025] ByBreizh – Blockchain Write-up","image":"https://blog.neoreo.fr/images/bzhctf2025.jpeg","inLanguage":"en","keywords":"Blockchain, BreizhCTF, WriteUp","mainEntityOfPage":"https://blog.neoreo.fr/posts/bybreizh/","publisher":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"url":"https://blog.neoreo.fr/posts/bybreizh/"}</script>
 
-<title>[BreizhCTF 2025] - ByBreizh | Neoreo</title>
 
-<link rel="icon" href="https://blog.neoreo.fr/favicon.ico"><!-- Stylesheets ---><link
+<link rel="icon" href="https://blog.neoreo.fr/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="https://blog.neoreo.fr/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://blog.neoreo.fr/apple-touch-icon.png" /><!-- Stylesheets ---><link
           rel="stylesheet"
-          href="/css/style.min.9970e17b534a082dcf1645df2b5d7d4af0d2d6e50b217915a5cb4ce7a729b3fd.css"
-          integrity="sha256-mXDhe1NKCC3PFkXfK119SvDS1uULIXkVpctM56cps/0="
+          href="/css/style.min.45eceebb6886f25669bb431b429f782ad2ed77ec4a30d337c55f6716683a19c0.css"
+          integrity="sha256-Rezuu2iG8lZpu0MbQp94KtLtd&#43;xKMNM3xV9nFmg6GcA="
           crossorigin="anonymous" /><!-- Script --><script src="/js/main.63585bc5794edcd24854a2689ba8657b91d0641acf0f2af744b363d1a347ee3b.js" integrity="sha256-Y1hbxXlO3NJIVKJom6hle5HQZBrPDyr3RLNj0aNH7js=" crossorigin="anonymous"></script><!-- Components -->
 </head>
 <body class="min-h-screen">
@@ -121,7 +130,7 @@
     <header class="md:mb-4 lg:mb-8">
       <h1 class="fluidity-page-title text-4xl group mb-2 md:mb-4 lg:mb-8">
         <span class="relative inline-block">
-          [BreizhCTF 2025] - ByBreizh
+          [BreizhCTF 2025] ByBreizh – Blockchain Write-up
           <span class="fluidity-page-title-line"></span>
         </span>
       </h1><div
@@ -353,7 +362,7 @@ I was the only one to solve <code>ByBreizh</code> (the hardest one) and that pus
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><h2 id="-challenges-overview">🔍 Challenge&rsquo;s overview</h2>
-<h4 id="challengesol"><code>Challenge.sol</code></h4>
+<h3 id="challengesol"><code>Challenge.sol</code></h3>
 <p>By reading the <code>Challenge</code> contract, we can see that the goal is to set <code>solved</code> to <code>true</code>. The only way to achieve this is by successfully calling <code>destroyVault(address)</code>.</p>
 <p>To call that function, we need to unlock the vault, which requires calling <code>authenticate(...)</code> with forged signatures.</p>
 <blockquote>
@@ -369,7 +378,7 @@ I was the only one to solve <code>ByBreizh</code> (the hardest one) and that pus
 <li>We need to sign a message and apply the malleability attack to generate two valid signatures.</li>
 <li>Finally, we destroy the vault.</li>
 </ul>
-<h4 id="factorysol"><code>Factory.sol</code></h4>
+<h3 id="factorysol"><code>Factory.sol</code></h3>
 <p><code>Factory.sol</code> is a common contract used to deploy other contracts with the <code>create2</code> opcode.</p>
 <h2 id="-step-1--extract-the-notestxt">🌐 Step 1 : Extract the <code>notes.txt</code></h2>
 <p>From the challenge&rsquo;s description, we know that we are looking for a file at <code>/home/crepesmaster/notes.txt</code>.</p>
@@ -508,7 +517,7 @@ And of course, there is no bytecode at that address.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cast code 0xDbCA158868a2701A82Fa2C7748038363eEFE07cf -r <span class="nv">$RPC</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># Response : </span>
 </span></span><span class="line"><span class="cl">0x0x60806040523480156100105760...CROPPED...4300081c0033
-</span></span></code></pre></div><h1 id="-step-4--retrieve-allowed-signers">✍ Step 4 : Retrieve allowed signers</h1>
+</span></span></code></pre></div><h2 id="-step-4--retrieve-allowed-signers">✍ Step 4 : Retrieve allowed signers</h2>
 <p>In order to make sure we are allowed to sign a message, we need to ensure we are in the <code>allowedSigners</code> array.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">for</span> k in <span class="o">{</span>0..3<span class="o">}</span><span class="p">;</span> <span class="k">do</span>                                                     
 </span></span><span class="line"><span class="cl">	cast call <span class="nv">$TARGET</span> <span class="s2">&#34;allowedSigners(uint256)&#34;</span> <span class="nv">$k</span> -r RPC
@@ -656,15 +665,14 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-given-files">📃 Given files</a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-challenges-overview">🔍 Challenge&rsquo;s overview</a>
       <ul class='space-y-1 ml-2'>
-        <li class='py-0.5'></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#challengesol"><code>Challenge.sol</code></a></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#factorysol"><code>Factory.sol</code></a></li>
       </ul>
     </li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-1--extract-the-notestxt">🌐 Step 1 : Extract the <code>notes.txt</code></a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-2--retrieve-the-factory-address">🏭 Step 2 : Retrieve the factory address</a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-3--deploy-the-keyy-contract">🔑 Step 3 : Deploy the Keyy contract</a></li>
-  </ul>
-
-  <ul class='space-y-1 ml-2'>
+    <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-4--retrieve-allowed-signers">✍ Step 4 : Retrieve allowed signers</a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-5--malleability-attack">💥 Step 5 : Malleability attack</a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-6--destroy-the-vault">🏁 Step 6 : Destroy the vault</a></li>
   </ul>
@@ -721,11 +729,207 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
     </div>
 
     <aside id="article-aside" class="mt-4 lg:mt-12"><div class="w-fit">
-        <nav class="fluidity-tab-list flex gap-6" aria-label="Tabs" role="tablist"></nav>
+        <nav class="fluidity-tab-list flex gap-6" aria-label="Tabs" role="tablist"><button
+    data-tab="related"
+    role="tab"
+    aria-label="Related Articles"
+    class="tab-button border-b-4 px-1 pb-2 text-base font-medium
+      text-neutral-600 dark:text-neutral-400
+      border-transparent cursor-pointer
+      hover:border-sky-500
+      hover:text-sky-600 dark:hover:text-sky-400
+      transition-colors duration-200"
+    aria-selected="true">
+    Related Articles
+  </button></nav>
       </div>
 
       <div class="mt-4">
-        </div>
+        <div id="related" class="tab-content hidden" role="tabpanel"><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div
+      class="relative overflow-hidden
+                p-5
+                bg-gradient-to-br from-white/95 to-neutral-50/90
+                dark:from-neutral-900/95 dark:to-neutral-800/90
+                rounded-xl
+                border border-neutral-200/80 dark:border-neutral-700/80
+                backdrop-blur-md
+                shadow-lg shadow-sky-100/20 dark:shadow-sky-900/20
+                transition-all duration-300 ease-out
+                hover:-translate-y-1
+                motion-safe:hover:scale-[1.02]
+                group">
+      
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+                translate-x-[-200%] group-hover:translate-x-[200%]
+                transition-transform duration-1000 ease-out"></div>
+
+      <div
+        class="fluidity-decorative-gradient-line
+                transform origin-left scale-x-0 group-hover:scale-x-100
+                transition-transform duration-300 ease-out"></div>
+
+      
+      <div class="relative space-y-3">
+        <h3 class="text-lg font-semibold">
+          <a
+            href="/posts/alderaan/"
+            class="relative inline-block
+                    text-neutral-900 dark:text-white 
+                    group-hover:text-sky-600 dark:group-hover:text-sky-400 
+                    transition-colors duration-300">
+            <span class="relative">
+              [Midnight Flag 2025 Quals] Alderaan – Blockchain Write-up
+              <span class="fluidity-page-title-line"></span>
+            </span>
+          </a>
+        </h3>
+
+        <p
+          class="text-neutral-600 dark:text-neutral-300
+                  transform transition-transform duration-300 ease-out
+                  group-hover:translate-x-0.5"></p>
+
+        
+        <div
+          class="hidden md:flex items-center gap-1 pt-1
+                    text-sky-600 dark:text-sky-400
+                    opacity-0 group-hover:opacity-100
+                    transform -translate-x-2 group-hover:translate-x-0
+                    transition-all duration-300 ease-out">
+          <span class="text-sm font-medium">Read more</span><svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  xmlns="http://www.w3.org/2000/svg"ZgotmplZZgotmplZ><path
+      d="M13.267 4.209a.75.75 0 0 0-1.034 1.086l6.251 5.955H3.75a.75.75 0 0 0 0 1.5h14.734l-6.251 5.954a.75.75 0 0 0 1.034 1.087l7.42-7.067a.996.996 0 0 0 .3-.58.758.758 0 0 0-.001-.29.995.995 0 0 0-.3-.578l-7.419-7.067Z" /></svg>
+</div>
+      </div>
+    </div><div
+      class="relative overflow-hidden
+                p-5
+                bg-gradient-to-br from-white/95 to-neutral-50/90
+                dark:from-neutral-900/95 dark:to-neutral-800/90
+                rounded-xl
+                border border-neutral-200/80 dark:border-neutral-700/80
+                backdrop-blur-md
+                shadow-lg shadow-sky-100/20 dark:shadow-sky-900/20
+                transition-all duration-300 ease-out
+                hover:-translate-y-1
+                motion-safe:hover:scale-[1.02]
+                group">
+      
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+                translate-x-[-200%] group-hover:translate-x-[200%]
+                transition-transform duration-1000 ease-out"></div>
+
+      <div
+        class="fluidity-decorative-gradient-line
+                transform origin-left scale-x-0 group-hover:scale-x-100
+                transition-transform duration-300 ease-out"></div>
+
+      
+      <div class="relative space-y-3">
+        <h3 class="text-lg font-semibold">
+          <a
+            href="/posts/doubletrouble/"
+            class="relative inline-block
+                    text-neutral-900 dark:text-white 
+                    group-hover:text-sky-600 dark:group-hover:text-sky-400 
+                    transition-colors duration-300">
+            <span class="relative">
+              [Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up
+              <span class="fluidity-page-title-line"></span>
+            </span>
+          </a>
+        </h3>
+
+        <p
+          class="text-neutral-600 dark:text-neutral-300
+                  transform transition-transform duration-300 ease-out
+                  group-hover:translate-x-0.5"></p>
+
+        
+        <div
+          class="hidden md:flex items-center gap-1 pt-1
+                    text-sky-600 dark:text-sky-400
+                    opacity-0 group-hover:opacity-100
+                    transform -translate-x-2 group-hover:translate-x-0
+                    transition-all duration-300 ease-out">
+          <span class="text-sm font-medium">Read more</span><svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  xmlns="http://www.w3.org/2000/svg"ZgotmplZZgotmplZ><path
+      d="M13.267 4.209a.75.75 0 0 0-1.034 1.086l6.251 5.955H3.75a.75.75 0 0 0 0 1.5h14.734l-6.251 5.954a.75.75 0 0 0 1.034 1.087l7.42-7.067a.996.996 0 0 0 .3-.58.758.758 0 0 0-.001-.29.995.995 0 0 0-.3-.578l-7.419-7.067Z" /></svg>
+</div>
+      </div>
+    </div><div
+      class="relative overflow-hidden
+                p-5
+                bg-gradient-to-br from-white/95 to-neutral-50/90
+                dark:from-neutral-900/95 dark:to-neutral-800/90
+                rounded-xl
+                border border-neutral-200/80 dark:border-neutral-700/80
+                backdrop-blur-md
+                shadow-lg shadow-sky-100/20 dark:shadow-sky-900/20
+                transition-all duration-300 ease-out
+                hover:-translate-y-1
+                motion-safe:hover:scale-[1.02]
+                group">
+      
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+                translate-x-[-200%] group-hover:translate-x-[200%]
+                transition-transform duration-1000 ease-out"></div>
+
+      <div
+        class="fluidity-decorative-gradient-line
+                transform origin-left scale-x-0 group-hover:scale-x-100
+                transition-transform duration-300 ease-out"></div>
+
+      
+      <div class="relative space-y-3">
+        <h3 class="text-lg font-semibold">
+          <a
+            href="/posts/sublocku/"
+            class="relative inline-block
+                    text-neutral-900 dark:text-white 
+                    group-hover:text-sky-600 dark:group-hover:text-sky-400 
+                    transition-colors duration-300">
+            <span class="relative">
+              [Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up
+              <span class="fluidity-page-title-line"></span>
+            </span>
+          </a>
+        </h3>
+
+        <p
+          class="text-neutral-600 dark:text-neutral-300
+                  transform transition-transform duration-300 ease-out
+                  group-hover:translate-x-0.5"></p>
+
+        
+        <div
+          class="hidden md:flex items-center gap-1 pt-1
+                    text-sky-600 dark:text-sky-400
+                    opacity-0 group-hover:opacity-100
+                    transform -translate-x-2 group-hover:translate-x-0
+                    transition-all duration-300 ease-out">
+          <span class="text-sm font-medium">Read more</span><svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  xmlns="http://www.w3.org/2000/svg"ZgotmplZZgotmplZ><path
+      d="M13.267 4.209a.75.75 0 0 0-1.034 1.086l6.251 5.955H3.75a.75.75 0 0 0 0 1.5h14.734l-6.251 5.954a.75.75 0 0 0 1.034 1.087l7.42-7.067a.996.996 0 0 0 .3-.58.758.758 0 0 0-.001-.29.995.995 0 0 0-.3-.578l-7.419-7.067Z" /></svg>
+</div>
+      </div>
+    </div></div>
+</div></div>
     </aside>
   </div></main>
     <footer class="relative z-50"><div
@@ -738,7 +942,7 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
       
       <div class="col-span-1 md:col-span-2">
         <h3 class="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-neutral-50 mb-4">About</h3>
-        <p class="text-slate-600 dark:text-slate-300 italic text-sm sm:text-base"></p>
+        <p class="text-slate-600 dark:text-slate-300 italic text-sm sm:text-base">CTF write-ups and offensive security notes by Neoreo: blockchain (Solidity, EVM) and web exploitation, including challenges I authored for Midnight Flag.</p>
       </div>
 
       
@@ -844,7 +1048,7 @@ I won&rsquo;t dig into the cryptographic reasons behind the concept, but basical
     
     <div class="text-center text-neutral-600 dark:text-neutral-400 font-sans text-sm sm:text-base">
       <p>
-        &copy; 2025 Neoreo. All Rights Reserved.</p>
+        &copy; 2026 Neoreo. All Rights Reserved.</p>
     </div>
   </div>
 </div>
