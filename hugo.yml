@@ -105,7 +105,9 @@ module:
 
 # Params: Configure the site metadata. Theme-defined params are listed below.
 params:
-  description: 'CTF write-ups and offensive security notes by Neoreo: blockchain (Solidity, EVM) and web exploitation, including challenges I authored for Midnight Flag.'
+  # Left empty on purpose: the theme footer prints it. Page descriptions live
+  # in content/_index.md, content/posts/_index.md, content/tags/*/_index.md.
+  description: ''
   # Used in the homepage <title> and as its H1.
   tagline: 'CTF write-ups: blockchain & web exploitation'
   author: 'Neoreo'
