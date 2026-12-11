@@ -2,48 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/posts/shadowbazar/</loc>
+    <loc>https://blog.neoreo.fr/posts/shadowbazar/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/midnightflagctf/</loc>
+    <loc>https://blog.neoreo.fr/tags/midnightflagctf/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
+    <loc>https://blog.neoreo.fr/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/</loc>
+    <loc>https://blog.neoreo.fr/posts/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>https://blog.neoreo.fr/tags/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/web/</loc>
+    <loc>https://blog.neoreo.fr/tags/web/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/writeup/</loc>
+    <loc>https://blog.neoreo.fr/tags/writeup/</loc>
     <lastmod>2025-06-21T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/alderaan/</loc>
+    <loc>https://blog.neoreo.fr/posts/alderaan/</loc>
     <lastmod>2025-04-13T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/doubletrouble/</loc>
+    <loc>https://blog.neoreo.fr/posts/doubletrouble/</loc>
     <lastmod>2025-04-13T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/sublocku/</loc>
+    <loc>https://blog.neoreo.fr/posts/sublocku/</loc>
     <lastmod>2025-04-13T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/blockchain/</loc>
+    <loc>https://blog.neoreo.fr/tags/blockchain/</loc>
     <lastmod>2025-04-13T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/about/</loc>
+    <loc>https://blog.neoreo.fr/about/</loc>
     <lastmod>2025-03-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/bybreizh/</loc>
+    <loc>https://blog.neoreo.fr/posts/bybreizh/</loc>
     <lastmod>2025-03-17T15:01:20+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/breizhctf/</loc>
+    <loc>https://blog.neoreo.fr/tags/breizhctf/</loc>
     <lastmod>2025-03-17T15:01:20+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/</loc>
   </url>
 </urlset>

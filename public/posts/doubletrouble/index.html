@@ -1,27 +1,40 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="This write-up covers the solution of the hard blockchain challenge I created for the Midnight Flag CTF 2025 Quals." />
-<meta name="author" content="">
+<title>[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up | Neoreo</title>
+<meta name="description" content="Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT." />
+<meta name="author" content="Neoreo">
 <meta name="keywords" content="Blockchain, MidnightFlagCTF, WriteUp">
 
-<link rel="canonical" href="http://localhost:1313/posts/doubletrouble/" /><!-- open graph --><meta property="og:type" content="article" />
-<meta property="og:description" content="This write-up covers the solution of the hard blockchain challenge I created for the Midnight Flag CTF 2025 Quals." />
-<meta property="og:title" content="[MidnightFlag CTF 2025 Quals] - DoubleTrouble" />
+<link rel="canonical" href="https://blog.neoreo.fr/posts/doubletrouble/" /><!-- open graph -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up" />
+<meta property="og:description" content="Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT." />
+<meta property="og:url" content="https://blog.neoreo.fr/posts/doubletrouble/" />
 <meta property="og:site_name" content="Neoreo" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:url" content="http://localhost:1313/posts/doubletrouble/" />
-<meta property="og:locale" content="en" /><meta property="article:published_time" content="2025-04-13" /><meta property="article:modified_time" content="2025-04-13" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="MidnightFlagCTF" /><meta property="article:tag" content="WriteUp" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://blog.neoreo.fr/images/og-default.jpg" />
+<meta property="og:image:alt" content="[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up" /><meta property="article:published_time" content="2025-04-13T00:00:00&#43;01:00" /><meta property="article:modified_time" content="2025-04-13T00:00:00&#43;01:00" /><meta property="article:tag" content="Blockchain" /><meta property="article:tag" content="MidnightFlagCTF" /><meta property="article:tag" content="WriteUp" />
+
+
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="[MidnightFlag CTF 2025 Quals] - DoubleTrouble | Neoreo" />
-<meta name="twitter:description" content="This write-up covers the solution of the hard blockchain challenge I created for the Midnight Flag CTF 2025 Quals." />
-<meta name="twitter:domain" content="http://localhost:1313/posts/doubletrouble/" />
+<meta name="twitter:title" content="[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up | Neoreo" />
+<meta name="twitter:description" content="Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT." />
+<meta name="twitter:image" content="https://blog.neoreo.fr/images/og-default.jpg" />
+<meta name="twitter:site" content="@Ne0re0" />
+<meta name="twitter:creator" content="@Ne0re0" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"dateModified":"2025-04-13T00:00:00+01:00","datePublished":"2025-04-13T00:00:00+01:00","description":"Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT.","headline":"[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up","image":"https://blog.neoreo.fr/images/og-default.jpg","inLanguage":"en","keywords":"Blockchain, MidnightFlagCTF, WriteUp","mainEntityOfPage":"https://blog.neoreo.fr/posts/doubletrouble/","publisher":{"@type":"Person","name":"Neoreo","sameAs":["https://github.com/Ne0re0","https://x.com/Ne0re0","https://www.root-me.org/Neoreo","https://app.hackthebox.com/profile/1178951"],"url":"https://blog.neoreo.fr/about/"},"url":"https://blog.neoreo.fr/posts/doubletrouble/"}</script>
 
-<title>[MidnightFlag CTF 2025 Quals] - DoubleTrouble | Neoreo</title>
 
-<link rel="icon" href="http://localhost:1313/favicon.ico"><!-- Stylesheets ---><link rel="stylesheet" href="/css/style.css" /><!-- Script --><script src="/js/main.js"></script><!-- Components -->
+<link rel="icon" href="https://blog.neoreo.fr/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="https://blog.neoreo.fr/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://blog.neoreo.fr/apple-touch-icon.png" /><!-- Stylesheets ---><link
+          rel="stylesheet"
+          href="/css/style.min.45eceebb6886f25669bb431b429f782ad2ed77ec4a30d337c55f6716683a19c0.css"
+          integrity="sha256-Rezuu2iG8lZpu0MbQp94KtLtd&#43;xKMNM3xV9nFmg6GcA="
+          crossorigin="anonymous" /><!-- Script --><script src="/js/main.63585bc5794edcd24854a2689ba8657b91d0641acf0f2af744b363d1a347ee3b.js" integrity="sha256-Y1hbxXlO3NJIVKJom6hle5HQZBrPDyr3RLNj0aNH7js=" crossorigin="anonymous"></script><!-- Components -->
 </head>
 <body class="min-h-screen">
   <div id="fluidity-theme-container">
@@ -30,7 +43,7 @@
   <div class="container mx-auto">
     <div class="flex justify-between items-center py-5 px-4">
       <div class="text-2xl">
-        <a href="http://localhost:1313/" class="flex items-center gap-2"><span class="font-semibold relative group">
+        <a href="https://blog.neoreo.fr/" class="flex items-center gap-2"><span class="font-semibold relative group">
             <span
               class="bg-clip-text text-transparent bg-gradient-to-r 
               from-blue-600 via-cyan-500 to-blue-500
@@ -117,7 +130,7 @@
     <header class="md:mb-4 lg:mb-8">
       <h1 class="fluidity-page-title text-4xl group mb-2 md:mb-4 lg:mb-8">
         <span class="relative inline-block">
-          [MidnightFlag CTF 2025 Quals] - DoubleTrouble
+          [Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up
           <span class="fluidity-page-title-line"></span>
         </span>
       </h1><div
@@ -284,11 +297,11 @@ The blockchain is immutable, right ? So how is this challenge solvable ?</p>
 <p><strong>Here comes the <code>Metamorphic</code> contract attack.</strong></p>
 <h2 id="-understanding-metamorphic-contracts">👾 Understanding metamorphic contracts</h2>
 <p>To create and deploy contracts, the EVM can use two opcodes: <code>create</code> (the default one) and <code>create2</code>.</p>
-<h4 id="create"><strong><code>Create</code> Opcode</strong></h4>
+<h3 id="create"><strong><code>Create</code> Opcode</strong></h3>
 <p>The <code>create</code> opcode deploys a contract and computes the address using the deployer&rsquo;s address and the deployer&rsquo;s nonce.</p>
-<h4 id="create2"><strong><code>Create2</code> Opcode</strong></h4>
+<h3 id="create2"><strong><code>Create2</code> Opcode</strong></h3>
 <p>The <code>create2</code> opcode deploys a contract and computes the address using the deployer&rsquo;s address, a salt, and the hash of the bytecode.</p>
-<h4 id="deploying-two-contracts-at-the-same-address">Deploying two contracts at the same address</h4>
+<h3 id="deploying-two-contracts-at-the-same-address">Deploying two contracts at the same address</h3>
 <p>Based on that, we can, by tricking the EVM deploy two different contracts at the same address.</p>
 <ol>
 <li>We deploy a <code>Create2Factory</code> contract with a function <code>deploy(salt, bytecode)</code> that uses <code>create2</code> to deploy a contract.</li>
@@ -298,7 +311,7 @@ The blockchain is immutable, right ? So how is this challenge solvable ?</p>
 When a contract is deployed, its <code>nonce</code> is set to <code>1</code>, and that <code>nonce</code> increments every time the contract deploys another contract.</p>
 <p>We can deploy a first <code>Transient</code> contract, which will be deployed at an address determined by the <code>CreateFactory</code> address and <code>nonce</code>.<br>
 At this point, the <code>CreateFactory</code>&rsquo;s <code>nonce</code> is <code>2</code>, as the <code>CreateFactory</code> has deployed a contract.</p>
-<h4 id="selfdestruct"><strong><code>Selfdestruct</code> Opcode</strong></h4>
+<h3 id="selfdestruct"><strong><code>Selfdestruct</code> Opcode</strong></h3>
 <p>Before March 2024, the <code>selfdestruct</code> opcode used to empty the contract&rsquo;s balance by sending the funds to a given address and purging the contract&rsquo;s bytecode from the blockchain.<br>
 Since March 2024, the balance is still emptied, but the bytecode is no longer purged in order to prevent metamorphic contracts.</p>
 <p>But guess what? According to the challenge&rsquo;s website, the blockchain is based on the <code>Shanghai</code> hard fork, which was released before this update.</p>
@@ -421,7 +434,7 @@ Don&rsquo;t forget to add the <code>selfdestruct()</code> method to the <code>Cr
 </span></span><span class="line"><span class="cl"><span class="mh">0x6080604052348015600e575f5ffd5b50604b80601a5f395ff3fe6080604052348015600e575f5ffd5b50600436106026575f3560e01c806383197ef014602a575b5f5ffd5b60306032565b005b3373ffffffffffffffffffffffffffffffffffffffff16ff</span>
 </span></span></code></pre></div><p>The way I would have tackled that is by using a decompiler to see what&rsquo;s happening in the dark.<br>
 For example, we can use the banger that is <a href="https://bytegraph.xyz">bytegraph.xyz</a> to retrieve the control flow graph of the corresponding bytecode.</p>
-<p><img src="/images/Pasted%20image%2020250328163052.png" alt=""></p>
+<p><img src="/images/doubletrouble-bytegraph-control-flow-graph.png" alt="Bytegraph control flow graph of the DoubleTrouble bytecode, ending with CALLER, AND and SELFDESTRUCT"></p>
 <hr>
 <p><strong>TL;DR Understanding the Above Control Flow Graph</strong></p>
 <p>When a transaction starts, the smart contract is always executed from the <code>0x0000</code> address and then works exactly the same as standard assembly. It reads the next line of code, uses conditional jumps, the stack, and a heap. Exactly the same !</p>
@@ -456,7 +469,7 @@ This block contains the <code>destroy()</code> bytecode detailed below.</p>
 <p><strong>Back to Our Business</strong></p>
 <p>Keep in mind that the only thing we want is to destroy the contract, nothing else.<br>
 In the above Bytegraph output, nothing is particularly interesting except the last part with the <code>selfdestruct</code> opcode.</p>
-<p><img src="/images/Pasted%20image%2020250328163300.png" alt=""></p>
+<p><img src="/images/doubletrouble-selfdestruct-opcodes.png" alt="EVM opcodes JUMPDEST, CALLER, PUSH20, AND and SELFDESTRUCT that destroy the contract"></p>
 <ul>
 <li>At <code>0x0032</code>, the <code>JUMPDEST</code> opcode does nothing except telling the EVM that it could jump to it safely.</li>
 <li>The <code>CALLER</code> opcode pushes the address of the caller onto the stack <em>(yes, the EVM uses a stack)</em>.</li>
@@ -615,7 +628,10 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-challenge-overview">🔍 Challenge overview</a></li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-understanding-metamorphic-contracts">👾 Understanding metamorphic contracts</a>
       <ul class='space-y-1 ml-2'>
-        <li class='py-0.5'></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#create"><strong><code>Create</code> Opcode</strong></a></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#create2"><strong><code>Create2</code> Opcode</strong></a></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#deploying-two-contracts-at-the-same-address">Deploying two contracts at the same address</a></li>
+        <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#selfdestruct"><strong><code>Selfdestruct</code> Opcode</strong></a></li>
       </ul>
     </li>
     <li class='py-0.5'><a class='block text-sm text-neutral-700 dark:text-neutral-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:translate-x-1 transition-all duration-200' href="#-step-1--code-the-factories">🏭 Step 1 : Code the factories</a></li>
@@ -728,7 +744,7 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [MidnightFlag CTF 2025 Quals] - Alderaan
+              [Midnight Flag 2025 Quals] Alderaan – Blockchain Write-up
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>
@@ -789,7 +805,7 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [MidnightFlag CTF 2025 Quals] - Sublocku
+              [Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>
@@ -844,13 +860,13 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
       <div class="relative space-y-3">
         <h3 class="text-lg font-semibold">
           <a
-            href="/posts/bybreizh/"
+            href="/posts/shadowbazar/"
             class="relative inline-block
                     text-neutral-900 dark:text-white 
                     group-hover:text-sky-600 dark:group-hover:text-sky-400 
                     transition-colors duration-300">
             <span class="relative">
-              [BreizhCTF 2025] - ByBreizh
+              [Midnight Flag 2025 Final] ShadowBazar – Web Write-up
               <span class="fluidity-page-title-line"></span>
             </span>
           </a>
@@ -891,7 +907,7 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
       
       <div class="col-span-1 md:col-span-2">
         <h3 class="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-neutral-50 mb-4">About</h3>
-        <p class="text-slate-600 dark:text-slate-300 italic text-sm sm:text-base"></p>
+        <p class="text-slate-600 dark:text-slate-300 italic text-sm sm:text-base">CTF write-ups and offensive security notes by Neoreo: blockchain (Solidity, EVM) and web exploitation, including challenges I authored for Midnight Flag.</p>
       </div>
 
       
@@ -997,7 +1013,7 @@ Flag : <code>MCTF{ea884d389bb8de6ec0a3764e6aa510f9}</code></p>
     
     <div class="text-center text-neutral-600 dark:text-neutral-400 font-sans text-sm sm:text-base">
       <p>
-        &copy; 2025 Neoreo. All Rights Reserved.</p>
+        &copy; 2026 Neoreo. All Rights Reserved.</p>
     </div>
   </div>
 </div>

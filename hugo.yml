@@ -4,6 +4,23 @@ defaultContentLanguage: en
 title: Neoreo
 theme: hugo-theme-fluidity
 enableRobotsTXT: true
+
+# Only tags are used: the default "categories" taxonomy produced an empty,
+# indexable /categories/ page.
+taxonomies:
+  tag: tags
+
+# Hugo skips newer posts by default, which left the oldest post without
+# related articles.
+related:
+  includeNewer: true
+  threshold: 80
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+    - name: date
+      weight: 10
 summaryLength: 0 # Configure how long the post summary should be on the homepage.
 hasCJKLanguage: false
 enableEmoji: true
@@ -15,8 +32,10 @@ pygmentsCodefences: true
 outputs:
   home:
   - html
+  - rss
   section:
   - html
+  - rss
   taxonomy:
   - html
   term:
@@ -86,7 +105,20 @@ module:
 
 # Params: Configure the site metadata. Theme-defined params are listed below.
 params:
-  description: ''
+  description: 'CTF write-ups and offensive security notes by Neoreo: blockchain (Solidity, EVM) and web exploitation, including challenges I authored for Midnight Flag.'
+  # Used in the homepage <title> and as its H1.
+  tagline: 'CTF write-ups: blockchain & web exploitation'
+  author: 'Neoreo'
+  # Default share image (Open Graph / Twitter) when a post sets no `image`.
+  images:
+    - images/og-default.jpg
+  ogLocale: en_US
+  # Author profiles for structured data (schema.org sameAs).
+  authorProfiles:
+    - https://github.com/Ne0re0
+    - https://x.com/Ne0re0
+    - https://www.root-me.org/Neoreo
+    - https://app.hackthebox.com/profile/1178951
   # fullContentRSS: true
 
   # main section will be listed at home page

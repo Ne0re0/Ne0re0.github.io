@@ -1,9 +1,10 @@
 +++
 date = '2025-03-17T15:01:20+01:00'
 draft = false
-description= "Not an Apt participated in the BreizhCTF 2025. This write-up covers the solution of the hard blockchain challenge we encountered."
-title = '[BreizhCTF 2025] - ByBreizh'
+description = "Write-up of ByBreizh, the hardest blockchain challenge of BreizhCTF 2025 (1/120 teams): CREATE2 factory, allowed signers and ECDSA signature malleability."
+title = '[BreizhCTF 2025] ByBreizh – Blockchain Write-up'
 tags = ["Blockchain", "BreizhCTF", "WriteUp"]
+aliases = ["/posts/writeups/writeup-bzhctf2025-blockchain-bybreizh/"]
 image = "/images/bzhctf2025.jpeg"
 +++
 
@@ -160,7 +161,7 @@ contract Create2Factory {
 
 ## 🔍 Challenge's overview
 
-#### `Challenge.sol`
+### `Challenge.sol`
 
 By reading the `Challenge` contract, we can see that the goal is to set `solved` to `true`. The only way to achieve this is by successfully calling `destroyVault(address)`.
 
@@ -180,7 +181,7 @@ From this, we know the following :
 - We need to sign a message and apply the malleability attack to generate two valid signatures.
 - Finally, we destroy the vault.
 
-#### `Factory.sol`
+### `Factory.sol`
 
 `Factory.sol` is a common contract used to deploy other contracts with the `create2` opcode.
 
@@ -355,7 +356,7 @@ cast code 0xDbCA158868a2701A82Fa2C7748038363eEFE07cf -r $RPC
 0x0x60806040523480156100105760...CROPPED...4300081c0033
 ```
 
-# ✍ Step 4 : Retrieve allowed signers
+## ✍ Step 4 : Retrieve allowed signers
 
 In order to make sure we are allowed to sign a message, we need to ensure we are in the `allowedSigners` array.
 

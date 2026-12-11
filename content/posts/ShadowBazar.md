@@ -3,8 +3,8 @@
 +++
 date = '2025-06-21T00:00:00+01:00'
 draft = false
-description= "This write-up covers the solution for the easy web challenge I created for the Midnight Flag CTF 2025 finals."
-title = '[MidnightFlag CTF 2025 Final] - ShadowBazar'
+description = "Solution of ShadowBazar, the easy web challenge I authored for Midnight Flag CTF 2025 Finals: PHP insecure deserialization, forcing __destruct() to get RCE."
+title = '[Midnight Flag 2025 Final] ShadowBazar – Web Write-up'
 tags = ["Web", "MidnightFlagCTF", "WriteUp"]
 +++
 

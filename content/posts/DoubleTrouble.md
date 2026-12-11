@@ -4,8 +4,8 @@
 +++
 date = '2025-04-13T00:00:00+01:00'
 draft = false
-description= "This write-up covers the solution of the hard blockchain challenge I created for the Midnight Flag CTF 2025 Quals."
-title = '[MidnightFlag CTF 2025 Quals] - DoubleTrouble'
+description = "Solution of DoubleTrouble, the hard Web3 challenge I authored for Midnight Flag CTF 2025 Quals: a metamorphic contract built with CREATE2 and SELFDESTRUCT."
+title = '[Midnight Flag 2025 Quals] DoubleTrouble – Blockchain Write-up'
 tags = ["Blockchain", "MidnightFlagCTF", "WriteUp"]
 +++
 
@@ -97,14 +97,14 @@ The blockchain is immutable, right ? So how is this challenge solvable ?
 
 To create and deploy contracts, the EVM can use two opcodes: `create` (the default one) and `create2`.
 
-#### **`Create` Opcode**
+### **`Create` Opcode**
 
 The `create` opcode deploys a contract and computes the address using the deployer's address and the deployer's nonce.
 
-#### **`Create2` Opcode**
+### **`Create2` Opcode**
 
 The `create2` opcode deploys a contract and computes the address using the deployer's address, a salt, and the hash of the bytecode.
-#### Deploying two contracts at the same address
+### Deploying two contracts at the same address
 
 Based on that, we can, by tricking the EVM deploy two different contracts at the same address.
 
@@ -117,7 +117,7 @@ When a contract is deployed, its `nonce` is set to `1`, and that `nonce` increme
 We can deploy a first `Transient` contract, which will be deployed at an address determined by the `CreateFactory` address and `nonce`.  
 At this point, the `CreateFactory`'s `nonce` is `2`, as the `CreateFactory` has deployed a contract.
 
-#### **`Selfdestruct` Opcode**
+### **`Selfdestruct` Opcode**
 
 Before March 2024, the `selfdestruct` opcode used to empty the contract's balance by sending the funds to a given address and purging the contract's bytecode from the blockchain.  
 Since March 2024, the balance is still emptied, but the bytecode is no longer purged in order to prevent metamorphic contracts.
@@ -291,7 +291,7 @@ Here is the corresponding bytecode
 The way I would have tackled that is by using a decompiler to see what's happening in the dark.  
 For example, we can use the banger that is [bytegraph.xyz](https://bytegraph.xyz) to retrieve the control flow graph of the corresponding bytecode.
 
-![](/images/Pasted%20image%2020250328163052.png)
+![Bytegraph control flow graph of the DoubleTrouble bytecode, ending with CALLER, AND and SELFDESTRUCT](/images/doubletrouble-bytegraph-control-flow-graph.png)
 
 ----
 
@@ -331,7 +331,7 @@ This block contains the `destroy()` bytecode detailed below.
 Keep in mind that the only thing we want is to destroy the contract, nothing else.  
 In the above Bytegraph output, nothing is particularly interesting except the last part with the `selfdestruct` opcode.
 
-![](/images/Pasted%20image%2020250328163300.png)
+![EVM opcodes JUMPDEST, CALLER, PUSH20, AND and SELFDESTRUCT that destroy the contract](/images/doubletrouble-selfdestruct-opcodes.png)
 
 - At `0x0032`, the `JUMPDEST` opcode does nothing except telling the EVM that it could jump to it safely.
 - The `CALLER` opcode pushes the address of the caller onto the stack _(yes, the EVM uses a stack)_.

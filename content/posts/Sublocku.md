@@ -3,8 +3,8 @@
 +++
 date = '2025-04-13T00:00:00+01:00'
 draft = false
-description= "This write-up covers the solution of the medium blockchain challenge I created for the Midnight Flag CTF 2025 Quals."
-title = '[MidnightFlag CTF 2025 Quals] - Sublocku'
+description = "Solution of Sublocku, the medium Web3 challenge I authored for Midnight Flag CTF 2025 Quals: read a sudoku grid from private contract storage and solve it."
+title = '[Midnight Flag 2025 Quals] Sublocku – Blockchain Write-up'
 tags = ["Blockchain", "MidnightFlagCTF", "WriteUp"]
 +++
 
@@ -367,7 +367,7 @@ Missing value at (7, 1)
 Missing value at (7, 5)
 ```
 
-# 🏁 Step 3 : Solve the sudoku
+## 🏁 Step 3 : Solve the sudoku
 
 We know that 4 values are missing from the grid. We can easily solve this sudoku without any solver and call `setValue()` to solve the grid. 
 Be careful, make a mistake once and the sudoku will be locked forever.

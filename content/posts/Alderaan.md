@@ -2,8 +2,8 @@
 +++
 date = '2025-04-13T00:00:00+01:00'
 draft = false
-description= "This write-up covers the solution of the easy blockchain challenge I created for the Midnight Flag CTF 2025 Quals."
-title = '[MidnightFlag CTF 2025 Quals] - Alderaan'
+description = "Solution of Alderaan, the easy Web3 challenge I authored for Midnight Flag CTF 2025 Quals: read the Solidity source and call the contract with Foundry's cast."
+title = '[Midnight Flag 2025 Quals] Alderaan – Blockchain Write-up'
 tags = ["Blockchain", "MidnightFlagCTF", "WriteUp"]
 +++
 

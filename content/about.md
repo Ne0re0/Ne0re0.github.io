@@ -1,5 +1,6 @@
 ---
 title: "About Me"
+description: "About Neoreo: computer science student at ESNA into offensive security (web and Web3), HTB CPTS certified, CTF player and Midnight Flag challenge author."
 date: 2025-03-18
 type: "about"
 toc: true
